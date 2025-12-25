@@ -9,8 +9,8 @@ const consumer = kafka.consumer({ groupId: "analytics-group" });
 
 async function run() {
   await consumer.connect();
-  await consumer.subscribe({ topic: "user-events", fromBeginning: false });
-  await consumer.subscribe({ topic: "post-events", fromBeginning: false });
+  await consumer.subscribe({ topic: "user-events", fromBeginning: true });
+  await consumer.subscribe({ topic: "post-events", fromBeginning: true });
 
   await consumer.run({
     eachMessage: async ({ topic, message }) => {
